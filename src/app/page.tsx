@@ -1,3 +1,5 @@
+import { Atlas } from '@/features/atlas/Atlas';
+
 export default function Page() {
-  return <main>Time Atlas</main>;
+  return <Atlas />;
 }

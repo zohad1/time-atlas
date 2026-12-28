@@ -1,6 +1,12 @@
 import 'server-only';
-import type { Reign, SearchResult, StateResponse, StatesResponse } from '../shared/api.ts';
-import { boxContains, containsPoint } from './geometry.ts';
+import type {
+  Reign,
+  RulersResponse,
+  SearchResult,
+  StateResponse,
+  StatesResponse,
+} from '../shared/api.ts';
+import { containsPoint, distanceKm } from './geometry.ts';
 import { fillGaps, mergeReigns } from './reigns.ts';
 import { getCities, getPolities, getTerritories, type IndexedTerritory } from './repository.ts';
 import { type Candidate, rank } from './search.ts';
@@ -10,6 +16,7 @@ import { type Candidate, rank } from './search.ts';
  * When no state covers the exact point, look this many degrees (about 15 km) around it.
  */
 const SHORE_TOLERANCE = 0.14;
+const NEAREST_CITY_KM = 150;
 
 export async function statesInYear(year: number, limit: number): Promise<StatesResponse> {
   const { all } = await getPolities();
@@ -48,9 +55,21 @@ export async function rulersAt(lat: number, lng: number): Promise<Reign[]> {
   return fillGaps(direct, mergeReigns(nearby));
 }
 
+export async function nearestCity(
+  lat: number,
+  lng: number,
+): Promise<RulersResponse['nearestCity']> {
+  let best: RulersResponse['nearestCity'] = null;
+  for (const city of await getCities()) {
+    const km = distanceKm(lat, lng, city.lat, city.lng);
+    if (km <= (best?.km ?? NEAREST_CITY_KM)) best = { name: city.name, country: city.country, km };
+  }
+  return best && { ...best, km: Math.round(best.km) };
+}
+
 function reignsCovering(territories: IndexedTerritory[], lat: number, lng: number): Reign[] {
   return territories
-    .filter(({ box, geometry }) => boxContains(box, lng, lat) && containsPoint(geometry, lng, lat))
+    .filter(({ parts }) => containsPoint(parts, lng, lat))
     .map(({ properties: { id, n, p, f, t } }) => ({ id, name: n, pigment: p, from: f, to: t }));
 }
 

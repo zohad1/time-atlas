@@ -42,6 +42,8 @@ export const reign = stateRef.extend(span.shape);
 export const rulersResponse = z.object({
   lat: z.number(),
   lng: z.number(),
+  /** Closest city within 150 km, or null in the wilderness. */
+  nearestCity: z.object({ name: z.string(), country: z.string(), km: z.number() }).nullable(),
   reigns: z.array(reign),
 });
 

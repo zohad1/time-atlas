@@ -1,0 +1,38 @@
+.frame,
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.map {
+  /* A soft pool of gallery light around the globe. */
+  background: radial-gradient(circle at 50% 46%, rgb(255 240 210 / 0.16), transparent 56%);
+}
+
+.map :global(.maplibregl-canvas:focus-visible) {
+  outline: 2px solid var(--ivory);
+  outline-offset: -4px;
+}
+
+.pin {
+  width: 18px;
+  height: 30px;
+  cursor: default;
+  background:
+    radial-gradient(circle at 9px 9px, var(--ivory) 0 7px, transparent 7.6px),
+    linear-gradient(var(--ivory), var(--ivory)) 8px 12px / 2px 18px no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.6));
+}
+
+.problem {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  max-width: 34ch;
+  padding: 16px 20px;
+  color: var(--ink);
+  text-align: center;
+  background: var(--ivory);
+  border-radius: var(--radius);
+  translate: -50% -50%;
+}
