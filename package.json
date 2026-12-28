@@ -39,7 +39,6 @@
     "fflate": "^0.8.4",
     "mapshaper": "^0.8.37",
     "polylabel": "^2.1.0",
-    "shapefile": "^0.6.6",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
