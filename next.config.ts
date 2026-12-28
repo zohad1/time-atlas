@@ -5,8 +5,8 @@ const YEAR_IN_SECONDS = 31_536_000;
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // The API reads this file at runtime, so it must be bundled with the server functions.
-  outputFileTracingIncludes: { '/api/v1/**': ['./data/**'] },
+  // The API reads these files at runtime, so they must be bundled with the server functions.
+  outputFileTracingIncludes: { '/api/v1/**': ['./data/**', './public/data/**'] },
   async headers() {
     return [
       {
