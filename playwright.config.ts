@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
-/** Uses Playwright's own Chromium in CI and the installed Chrome on a developer's machine. */
-const channel = process.env.CI ? undefined : 'chrome';
+/** Chrome is already on GitHub's machines and most developers', so nothing has to be downloaded. */
+const channel = 'chrome';
 
 export default defineConfig({
   testDir: 'tests/e2e',
