@@ -81,6 +81,18 @@ describe('buildPolities', () => {
     expect(polities[0]?.spans).toHaveLength(2);
   });
 
+  it('gives Alexander his empire back', () => {
+    const { polities } = build(
+      record({ Name: 'Macedonian Empire', FromYear: -326, ToYear: -324, Area: 20 }),
+      record({ Name: 'Ptolemaic Kingdom', FromYear: -326, ToYear: -324, Area: 480 }, square(5)),
+      record({ Name: 'Ptolemaic Kingdom', FromYear: -307, ToYear: -302 }),
+    );
+    expect(polities.map(({ name, spans }) => [name, spans])).toEqual([
+      ['Macedonian Empire', [{ from: -326, to: -324, area: 500 }]],
+      ['Ptolemaic Kingdom', [{ from: -307, to: -302, area: 100 }]],
+    ]);
+  });
+
   it('reads "year 0" as 1 BCE at the end of a range', () => {
     const { polities } = build(record({ FromYear: -14, ToYear: 0 }), record({}));
     expect(polities[0]?.spans).toEqual([{ from: -14, to: 10, area: 100 }]);

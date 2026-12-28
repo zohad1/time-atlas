@@ -1,6 +1,7 @@
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import type { Polity, Span } from '../../src/shared/types.ts';
 import { yearsInclusive } from '../../src/shared/year.ts';
+import { CORRECTIONS } from '../corrections.ts';
 
 export interface SourceProperties {
   Name: string;
@@ -34,6 +35,14 @@ export function cleanName(name: string): string {
   return name.replace(/^\((.*)\)$/, '$1').trim();
 }
 
+function correctedName({ Name, FromYear, ToYear }: SourceProperties): string {
+  const name = cleanName(Name);
+  const correction = CORRECTIONS.find(
+    (entry) => entry.name === name && FromYear >= entry.from && ToYear <= entry.to,
+  );
+  return correction?.becomes ?? name;
+}
+
 export function slugify(name: string): string {
   return name
     .normalize('NFKD')
@@ -55,7 +64,7 @@ export function buildPolities(source: SourceCollection): {
 } {
   const byName = Map.groupBy(
     source.features.filter((feature) => isTopLevel(feature.properties)),
-    (feature) => cleanName(feature.properties.Name),
+    (feature) => correctedName(feature.properties),
   );
 
   const polities: Omit<Polity, 'pigment'>[] = [];
@@ -104,6 +113,13 @@ function mergeUnchanged(polityId: string, features: SourceFeature[]): Territory[
     if (from > to) continue;
     const shape = JSON.stringify(geometry.coordinates);
     const previous = merged.at(-1);
+    if (previous?.from === from && previous.to === to) {
+      // Two records for the same years are two halves of one state, so join them.
+      previous.geometry = joinShapes(previous.geometry, geometry);
+      previous.area += Math.round(properties.Area);
+      previousShape = '';
+      continue;
+    }
     if (previous && shape === previousShape && yearsInclusive(previous.to, from) <= 2) {
       previous.to = to;
       continue;
@@ -112,6 +128,12 @@ function mergeUnchanged(polityId: string, features: SourceFeature[]): Territory[
     merged.push({ polityId, from, to, area: Math.round(properties.Area), geometry });
   }
   return merged;
+}
+
+function joinShapes(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon): MultiPolygon {
+  const polygons = (shape: Polygon | MultiPolygon) =>
+    shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates;
+  return { type: 'MultiPolygon', coordinates: [...polygons(a), ...polygons(b)] };
 }
 
 function longestUsedArticle(features: SourceFeature[]): string | null {

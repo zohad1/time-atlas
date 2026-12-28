@@ -14,7 +14,8 @@ Every download is pinned to a version and checked against a SHA-256 hash.
 1. **Keep only outermost states.** The dataset lists the British Empire as a whole, by its parts, and in relations such as alliances. Drawing all of them would paint the same land several times. 13,246 records become 9,980.
 2. **Join records whose borders did not change.**
 3. **Read "year 0" as 1 BCE or 1 CE.** The calendar has no year 0.
-4. **Simplify borders** to 12% of their vertices and round to 0.01° (about 1 km). Each era is simplified as one piece so neighbours still touch.
+4. **Correct known mistakes**, listed with reasons in [`pipeline/corrections.ts`](../pipeline/corrections.ts). For example, the source labels Alexander the Great's empire as the Ptolemaic Kingdom from 331 to 324 BCE.
+5. **Simplify borders** to 12% of their vertices and round to 0.01° (about 1 km). Each era is simplified as one piece so neighbours still touch.
 
 ## What it cannot tell you
 
