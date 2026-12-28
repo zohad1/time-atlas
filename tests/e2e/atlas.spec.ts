@@ -168,3 +168,17 @@ for (const [name, path] of [
     }
   });
 }
+
+for (const [width, height] of [
+  [960, 600],
+  [844, 390],
+  [320, 640],
+] as const) {
+  test(`keeps the credits and the year in view at ${width} by ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const credits = page.getByText('Cliopatria, Seshat Databank');
+    await expect(credits).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText('1600', { exact: false }).first()).toBeInViewport();
+  });
+}
