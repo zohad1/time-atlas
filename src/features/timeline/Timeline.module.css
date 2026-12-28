@@ -1,0 +1,122 @@
+.timeline {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 26px var(--gutter) 34px;
+}
+
+.play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--ink);
+  background: var(--ivory);
+  border: 0;
+  border-radius: 50%;
+  transition: scale 160ms var(--ease);
+}
+
+.play:hover {
+  scale: 1.06;
+}
+
+.track {
+  --head: calc(var(--position) * 100%);
+
+  position: relative;
+  flex: 1;
+  height: 104px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.faded,
+.bright {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.faded {
+  opacity: 0.34;
+}
+
+.bright {
+  clip-path: inset(0 calc(100% - var(--head)) 0 0);
+}
+
+.head {
+  position: absolute;
+  top: -10px;
+  bottom: -6px;
+  left: var(--head);
+  width: 2px;
+  background: var(--ivory);
+  translate: -1px 0;
+}
+
+.head::before {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  content: "";
+  background: var(--ivory);
+  border-radius: 50%;
+  translate: -50% 0;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 10px;
+  border-radius: 2px;
+}
+
+.hover {
+  position: absolute;
+  top: -40px;
+  left: clamp(40px, calc(var(--at) * 100%), calc(100% - 40px));
+  padding: 3px 9px;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--ivory);
+  border-radius: var(--radius);
+  translate: -50% 0;
+}
+
+.ticks span {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: calc(var(--at) * 100%);
+  font-size: 13px;
+  color: var(--ivory-soft);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+@media (max-width: 760px) {
+  .timeline {
+    gap: 14px;
+    padding: 22px var(--gutter) 32px;
+  }
+
+  .play {
+    width: 46px;
+    height: 46px;
+  }
+
+  .track {
+    height: 72px;
+  }
+
+  .minor {
+    display: none;
+  }
+}

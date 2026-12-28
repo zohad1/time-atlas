@@ -1,0 +1,279 @@
+.atlas {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / 1fr minmax(0, 384px);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--wall);
+  transition: background-color 900ms linear;
+}
+
+/* The globe sinks into the wall behind the year, so the numerals stay readable. */
+.atlas::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(90deg, var(--wall) 4%, transparent 40%);
+}
+
+/* Everything except the controls lets the mouse through to the globe. */
+.header,
+.now,
+.side,
+.foot {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.header > *,
+.now button,
+.side > *,
+.foot > * {
+  pointer-events: auto;
+}
+
+.header {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr auto auto;
+  gap: 28px;
+  align-items: center;
+  padding: 24px var(--gutter);
+}
+
+.wordmark {
+  justify-self: start;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.header search {
+  width: 320px;
+}
+
+.nav button {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  background: none;
+  border: 0;
+  transition: text-decoration-color 160ms;
+}
+
+.nav button:hover {
+  text-decoration-color: currentcolor;
+}
+
+.now {
+  align-self: end;
+  padding: 0 0 26px var(--gutter);
+}
+
+.year {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(96px, 13vw, 196px);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+}
+
+.year small {
+  margin-left: 0.14em;
+  font-size: 0.26em;
+  letter-spacing: 0;
+}
+
+.era {
+  margin: 18px 0 0;
+  font-size: 19px;
+}
+
+.journeys {
+  margin-top: 26px;
+}
+
+.journeys p {
+  margin: 0 0 4px;
+  color: var(--ivory-soft);
+}
+
+.journeys ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.journeys button {
+  min-height: 34px;
+  padding: 0;
+  font-family: var(--display);
+  font-size: 21px;
+  color: var(--ivory);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 250 240 / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  background: none;
+  border: 0;
+}
+
+.journeys button:hover {
+  text-decoration-color: currentcolor;
+}
+
+.side {
+  display: flex;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 0 var(--gutter) 40px 0;
+}
+
+.foot {
+  grid-column: 1 / -1;
+  padding-bottom: 14px;
+  background: linear-gradient(transparent, var(--wall) 26px);
+}
+
+.credits {
+  margin: 0 var(--gutter);
+  font-size: 12px;
+  color: var(--ivory-soft);
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .atlas::before {
+    background: linear-gradient(var(--wall) 14%, transparent 34%);
+  }
+
+  .credits {
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .atlas {
+    grid-template: auto auto 1fr auto / minmax(0, 1fr);
+  }
+
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 12px var(--gutter);
+  }
+
+  .wordmark {
+    font-size: 25px;
+  }
+
+  .header search {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .now {
+    align-self: start;
+    padding-bottom: 0;
+  }
+
+  .year {
+    margin-top: 6px;
+    font-size: 76px;
+  }
+
+  .era {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  .atlas[data-panel] .year {
+    font-size: 52px;
+  }
+
+  .atlas[data-panel] .era {
+    display: none;
+  }
+
+  .journeys {
+    margin: 8px calc(var(--gutter) * -1) 0 0;
+  }
+
+  .journeys p {
+    display: none;
+  }
+
+  .journeys ul {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .journeys button {
+    min-height: 44px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .side {
+    grid-row: 3;
+    align-items: flex-end;
+    padding: 0 var(--gutter) 8px;
+  }
+
+  .side > * {
+    max-height: min(42dvh, 100%);
+  }
+
+  .foot {
+    grid-row: 4;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .year {
+    font-size: clamp(72px, 9vw, 120px);
+  }
+}
+
+@media (max-height: 680px) and (min-width: 761px) {
+  .now {
+    padding-bottom: 8px;
+  }
+
+  .year {
+    font-size: 72px;
+  }
+
+  .era {
+    margin-top: 10px;
+  }
+
+  .journeys {
+    margin-top: 12px;
+  }
+
+  .journeys p {
+    display: none;
+  }
+}
+
+/* A phone on its side: the stories give way to the globe and the timeline. */
+@media (max-height: 540px) and (min-width: 761px) {
+  .header {
+    padding: 10px var(--gutter);
+  }
+
+  .journeys {
+    display: none;
+  }
+}

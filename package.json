@@ -1,6 +1,6 @@
 {
   "name": "time-atlas",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Drag through 5,000 years of borders on a globe, or pin any city and see everyone who ruled it.",
   "license": "MIT",
@@ -26,10 +26,12 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.12",
     "@playwright/test": "^1.66.1",
     "@types/geojson": "^7946.0.16",
@@ -39,7 +41,6 @@
     "fflate": "^0.8.4",
     "mapshaper": "^0.8.37",
     "polylabel": "^2.1.0",
-    "shapefile": "^0.6.6",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
