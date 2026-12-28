@@ -15,8 +15,15 @@
     "erasableSyntaxOnly": true,
     "incremental": true,
     "jsx": "react-jsx",
-    "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"] }
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "allowJs": true
   },
   "include": [
     "next-env.d.ts",
