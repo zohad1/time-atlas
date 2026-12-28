@@ -1,6 +1,6 @@
 import type { MultiPolygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { boundingBox, containsPoint } from '@/server/geometry';
+import { containsPoint, distanceKm, toParts } from '@/server/geometry';
 import { fillGaps, findGaps, mergeReigns } from '@/server/reigns';
 import { fold, rank } from '@/server/search';
 import type { Reign } from '@/shared/api';
@@ -21,21 +21,31 @@ const ring = (min: number, max: number) => [
 ];
 
 describe('containsPoint', () => {
-  const ringWithHole: MultiPolygon = {
+  const shape: MultiPolygon = {
     type: 'MultiPolygon',
     coordinates: [[ring(0, 10), ring(4, 6)], [ring(20, 22)]],
   };
+  const parts = toParts(shape);
 
   it('respects holes and separate parts', () => {
-    expect(containsPoint(ringWithHole, 1, 1)).toBe(true);
-    expect(containsPoint(ringWithHole, 5, 5)).toBe(false);
-    expect(containsPoint(ringWithHole, 21, 21)).toBe(true);
-    expect(containsPoint(ringWithHole, 15, 15)).toBe(false);
+    expect(containsPoint(parts, 1, 1)).toBe(true);
+    expect(containsPoint(parts, 5, 5)).toBe(false);
+    expect(containsPoint(parts, 21, 21)).toBe(true);
+    expect(containsPoint(parts, 15, 15)).toBe(false);
   });
 
-  it('measures its box over all parts', () => {
-    expect(boundingBox(ringWithHole)).toEqual([0, 0, 22, 22]);
+  it('gives every part its own box', () => {
+    expect(parts.map(({ box }) => box)).toEqual([
+      [0, 0, 10, 10],
+      [20, 20, 22, 22],
+    ]);
   });
+});
+
+it('measures distances on the globe', () => {
+  // Islamabad to Lahore is about 270 km in a straight line.
+  expect(distanceKm(33.684, 73.048, 31.55, 74.344)).toBeCloseTo(267, -1);
+  expect(distanceKm(0, 179.9, 0, -179.9)).toBeLessThan(25);
 });
 
 describe('reigns', () => {
