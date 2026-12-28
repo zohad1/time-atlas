@@ -1,0 +1,72 @@
+@import "@fontsource/forum/index.css";
+@import "@fontsource-variable/commissioner/index.css";
+
+@property --wall {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1d4257;
+}
+
+:root {
+  --ivory: #fbf4e4;
+  --ivory-soft: rgb(251 244 228 / 0.76);
+  --ink: #1d1712;
+  --ink-soft: #655a4d;
+  --display: "Forum", "Palatino Linotype", serif;
+  --body: "Commissioner Variable", "Segoe UI", sans-serif;
+  --gutter: 40px;
+  --radius: 6px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ivory);
+  background: #1d4257;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore-start lint/complexity/noImportantStyles: must beat every component style */
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    /* biome-ignore-end lint/complexity/noImportantStyles: end of override */
+  }
+}
