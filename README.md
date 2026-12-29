@@ -2,6 +2,8 @@
 
 **Who ruled your city?** Drag through 5,000 years of borders on a globe, or pin any place and see every state that held it.
 
+**[Open time-atlas-peach.vercel.app](https://time-atlas-peach.vercel.app)**
+
 [![CI](https://github.com/zohad1/time-atlas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/time-atlas/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-1d4257)](LICENSE)
 
